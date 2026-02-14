@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>后台管理</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" style="font-size: 1.5rem; font-weight: bold;">🏛️ 古董展示馆</a>
+            <div>
+                <a href="/">首页展示</a>
+                <a href="/admin">后台管理</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+            <h2>馆藏数据管理</h2>
+            <a href="/admin/new" class="btn btn-add">+ 添加新古董</a>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; background: white; margin-top: 20px;">
+            <thead>
+                <tr style="background: #f4f4f4;">
+                    <th style="padding: 12px; text-align: left;">缩略图</th>
+                    <th style="padding: 12px; text-align: left;">名称</th>
+                    <th style="padding: 12px; text-align: left;">年代</th>
+                    <th style="padding: 12px; text-align: left;">操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% antiques.forEach(item => { %>
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 12px;">
+                            <img src="<%= item.image_path %>" width="60" height="60" style="object-fit: cover; border-radius: 4px;">
+                        </td>
+                        <td style="padding: 12px;"><%= item.name %></td>
+                        <td style="padding: 12px;"><%= item.era %></td>
+                        <td style="padding: 12px;">
+                            <a href="/admin/edit/<%= item.id %>" class="btn btn-edit">编辑</a>
+                            <form action="/admin/<%= item.id %>?_method=DELETE" method="POST" style="display:inline;" onsubmit="return confirm('确定要永久删除这件古董吗？')">
+                                <button type="submit" class="btn btn-del">删除</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

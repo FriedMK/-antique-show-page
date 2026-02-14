@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>古董展示馆</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" style="font-size: 1.5rem; font-weight: bold;">🏛️ 古董展示馆</a>
+            <div>
+                <a href="/">首页展示</a>
+                <a href="/admin">后台管理</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2 style="margin-top: 30px;">珍贵馆藏</h2>
+        <div class="grid">
+            <% if (antiques.length === 0) { %>
+                <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #666;">
+                    <p>📭 目前还没有任何藏品</p>
+                    <a href="/admin/new" class="btn btn-add">去后台添加第一个古董</a>
+                </div>
+            <% } %>
+            <% antiques.forEach(item => { %>
+                <div class="card">
+                    <a href="/antique/<%= item.id %>">
+                        <img src="<%= item.image_path || 'https://via.placeholder.com/300x200?text=暂无图片' %>" alt="<%= item.name %>">
+                    </a>
+                    <div class="card-body">
+                        <h3><%= item.name %></h3>
+                        <p><strong>年代：</strong> <span style="color: #e67e22;"><%= item.era %></span></p>
+                        <a href="/antique/<%= item.id %>" class="btn btn-edit" style="display: block; text-align: center; margin-top: 10px;">查看详情</a>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title><%= antique.name %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" style="font-size: 1.5rem; font-weight: bold;">🏛️ 古董展示馆</a>
+            <div>
+                <a href="/">首页展示</a>
+                <a href="/admin">后台管理</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div style="background: white; padding: 30px; border-radius: 10px; margin-top: 20px; box-shadow: 0 2px 15px rgba(0,0,0,0.05);">
+            <div style="display: flex; flex-wrap: wrap; gap: 30px;">
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="<%= antique.image_path %>" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <h1><%= antique.name %></h1>
+                    <p style="font-size: 1.2rem; color: #e67e22;"><strong>年代：</strong><%= antique.era %></p>
+                    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+                    <p style="line-height: 1.8; color: #444; white-space: pre-line;"><%= antique.description %></p>
+                    <div style="margin-top: 30px;">
+                        <a href="/" class="btn" style="background: #95a5a6; color: white;">← 返回列表</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

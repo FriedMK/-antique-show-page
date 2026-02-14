@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑信息</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" style="font-size: 1.5rem; font-weight: bold;">🏛️ 古董展示馆</a>
+            <div>
+                <a href="/">首页展示</a>
+                <a href="/admin">后台管理</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div style="max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <h2><%= antique ? '修改古董信息' : '录入新古董' %></h2>
+            
+            <form action="<%= antique ? '/admin/' + antique.id + '?_method=PUT' : '/admin' %>" method="POST" enctype="multipart/form-data">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px;">古董名称 *</label>
+                    <input type="text" name="name" value="<%= antique ? antique.name : '' %>" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px;">年代</label>
+                    <input type="text" name="era" value="<%= antique ? antique.era : '' %>" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px;">详细描述</label>
+                    <textarea name="description" rows="5" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;"><%= antique ? antique.description : '' %></textarea>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 5px;">古董照片</label>
+                    <% if(antique && antique.image_path) { %>
+                        <img src="<%= antique.image_path %>" width="100" style="margin-bottom: 10px; display: block;">
+                    <% } %>
+                    <input type="file" name="image" accept="image/*" <%= antique ? '' : 'required' %>>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-add" style="flex: 1;">确认提交</button>
+                    <a href="/admin" class="btn" style="flex: 1; text-align: center; background: #eee; color: #333;">取消返回</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

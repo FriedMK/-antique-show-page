@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof title !== 'undefined' ? title : '古董展示馆' %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" style="font-size: 1.5rem; font-weight: bold;">🏛️ 古董展示馆</a>
+            <div>
+                <a href="/">首页展示</a>
+                <a href="/admin">后台管理</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <%- body %> </main>
+
+    <footer style="text-align: center; padding: 20px; color: #888;">
+        <p>© 2026 古董网页Project - 珍藏历史之美</p>
+    </footer>
+</body>
+</html>
